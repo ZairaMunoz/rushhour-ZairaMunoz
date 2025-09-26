@@ -6,10 +6,17 @@ def verify(level:str) -> int:
 
     return 0
 
-def where_is(level:str, vehicle:str):
-    #Devuelve las posiciones del vehiculo en el nivel
+def where_is(level: str, vehicle: str):
+    posiciones = []
 
-    return []
+    for i in range(len(level)):
+        if level[i] == vehicle:
+            fila = i // 6 + 1
+            col = i % 6 + 1
+            posiciones.append((fila, col))
+            
+    return posiciones
+
 
 def what(level:str, row: int, col:int):
     #Devuelve lo que hay en la celda (row, col)
