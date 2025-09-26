@@ -1,0 +1,75 @@
+import sys
+
+def verify(level:str) -> int:
+    #Verifica si un nivel es válido
+    #Si no lo es devolvera 0
+
+    return 0
+
+def where_is(level:str, vehicle:str):
+    #Devuelve las posiciones del vehiculo en el nivel
+
+    return []
+
+def what(level:str, row: int, col:int):
+    #Devuelve lo que hay en la celda (row, col)
+     return None
+
+def vehicle_size(level:str, vehicle: str) -> int:
+    #Devuelve el tamaño del vehículo
+
+    return 0
+
+def how_many(level:str) -> int:
+    #Devuelve el número de vehículos en el nivel
+
+    return 0
+
+def question(level:str, option:str, value:str = None):
+    if option == "--whereis":
+        return where_is(level, value)
+    elif option == "--what":
+        row, col = map(int, value.split(","))
+        return what(level, row, col)
+    elif option == "--size":
+        return vehicle_size(level, value)
+    elif option == "--howmany":
+        return how_many(level)
+    else:
+        return "Opcion no válida"
+    
+def main():
+    args = sys.argv
+
+    if len(args) <3:
+        print("Uso: python rushhour.py <verify|question> -s <nivel> [opciones]")
+        return
+    
+    accion= args[1]
+    level= None
+
+#Comprobamos si -s aparece en los argumentos y localizamos su posicion
+    if "-s" in args:
+        index=args.index("-s")
+        level= args[index+1] #Cadena del tablero (lo siguiente a -s)
+
+    #Verificamos que haya cadena
+    if not level:
+        print("Nivel no proporcionado")
+        return
+    
+    #Comprobamos que accion realizar
+    if accion == "verify":
+        print(verify(level))
+
+    elif accion == "question":
+        #Nos aseguramos de que después de la cadena venga la pregunta
+        if len(args) > index + 2:
+            option = args[index + 2]
+            #Guardamos los valores correspondientes a la pregunta
+            value = args[index + 3] if len(args) > index + 3 else None
+            print(question(level, option, value))
+
+
+if __name__ == "__main__":
+    main()
