@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import sys
 
 def verify(level:str) -> int:
@@ -11,8 +12,8 @@ def where_is(level: str, vehicle: str):
 
     for i in range(len(level)):
         if level[i] == vehicle:
-            fila = i // 6 + 1
-            col = i % 6 + 1
+            fila = i // 6
+            col = i % 6
             posiciones.append((fila, col))
             
     return posiciones
@@ -20,12 +21,17 @@ def where_is(level: str, vehicle: str):
 
 def what(level:str, row: int, col:int):
     #Devuelve lo que hay en la celda (row, col)
-     return None
+    indice = row*6 + col
+    return level[indice]
 
 def vehicle_size(level:str, vehicle: str) -> int:
     #Devuelve el tamaño del vehículo
+    count = 0
+    for c in level:
+        if c == vehicle:
+            count +=1
 
-    return 0
+    return count
 
 def how_many(level:str) -> int:
     #Devuelve el número de vehículos en el nivel
@@ -55,7 +61,7 @@ def main():
     accion= args[1]
     level= None
 
-#Comprobamos si -s aparece en los argumentos y localizamos su posicion
+    #Comprobamos si -s aparece en los argumentos y localizamos su posicion
     if "-s" in args:
         index=args.index("-s")
         level= args[index+1] #Cadena del tablero (lo siguiente a -s)
