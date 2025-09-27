@@ -35,8 +35,12 @@ def vehicle_size(level:str, vehicle: str) -> int:
 
 def how_many(level:str) -> int:
     #Devuelve el número de vehículos en el nivel
+    vehiculos = []
+    for c in level:
+        if c!= "o" and c not in vehiculos:
+            vehiculos.append(c)
 
-    return 0
+    return len(vehiculos)
 
 def question(level:str, option:str, value:str = None):
     if option == "--whereis":
