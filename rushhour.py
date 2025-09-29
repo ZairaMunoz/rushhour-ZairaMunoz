@@ -3,7 +3,34 @@ import sys
 
 def verify(level:str) -> int:
     #Verifica si un nivel es válido
-    #Si no lo es devolvera 0
+    #Comprobar que la cadena tiene 6x6 caracteres
+    if len(level) != 36:
+        return 1
+
+    #Comprobar caracteres válidos ('o' y 'A'-'Z')
+    for c in level:
+        if not (c =='o' or ('A' <= c <= 'Z')):
+            return 1
+        
+    #Si el vehiculo 'A' no aparece en la cadena
+    for c in level:
+        if c != 'A':
+            return 1
+
+    #Si el vehiculo A no esta en la fila de salida
+    for c in level:
+        if c == 'A':
+            posicionA = level.index('A')
+            filaA = posicionA // 6
+            if filaA != 2:
+                return 1
+            
+    #Si el vehiculo A no está horizontal
+    posicionesA = []
+    for i in range (len(level)):
+        if level[i] =='A':
+            print(i)
+            posicionesA.append(i)
 
     return 0
 
